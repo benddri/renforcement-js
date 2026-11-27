@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
   <!-- Axios : AVANT notre script -->
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </head>
+
 <body class="bg-violet-50 min-h-screen p-6">
   <div class="max-w-2xl mx-auto flex flex-col gap-4">
 
@@ -18,8 +20,14 @@
 
     <!-- GRID : 2 statistiques -->
     <section class="grid grid-cols-2 gap-3">
-      <div class="bg-white rounded-2xl shadow p-4"><p class="text-xs text-slate-500">Tâches</p><p id="nb" class="text-2xl font-black">0</p></div>
-      <div class="bg-white rounded-2xl shadow p-4"><p class="text-xs text-slate-500">Terminées</p><p id="finies" class="text-2xl font-black">0</p></div>
+      <div class="bg-white rounded-2xl shadow p-4">
+        <p class="text-xs text-slate-500">Tâches</p>
+        <p id="nb" class="text-2xl font-black">0</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow p-4">
+        <p class="text-xs text-slate-500">Terminées</p>
+        <p id="finies" class="text-2xl font-black">0</p>
+      </div>
     </section>
 
     <!-- Formulaire d'ajout -->
@@ -44,69 +52,207 @@
     -->
   </div>
 
-<script>
-// ===== Déjà prêt (ne pas modifier) =====
-const API = "https://jsonplaceholder.typicode.com";
+  <script>
+    // ===== Déjà prêt (ne pas modifier) =====
+    const API = "https://jsonplaceholder.typicode.com";
 
-function attendre(ms) {
-  return new Promise((ok) => setTimeout(ok, ms));
-}
-
-const liste = document.querySelector("#liste");
-const message = document.querySelector("#message");
-const form = document.querySelector("#form");
-const champTitre = document.querySelector("#titre");
-
-let taches = []; // notre copie locale des tâches
-
-// ======================================================
-// PARTIE A · CONSOLE (F12)
-// Une fonction async par exercice, puis on l'appelle.
-// Astuce : commente les appels des exercices déjà faits.
-// ======================================================
-
-// 1. Compte à rebours (async · await · attendre)
+    function attendre(ms) {
+      return new Promise((ok) => setTimeout(ok, ms));
+    }
 
 
-// 2. GET une tâche
+    // ======================================================
+    // PARTIE A · CONSOLE (F12)
+    // Une fonction async par exercice, puis on l'appelle.
+    // Astuce : commente les appels des exercices déjà faits.
+    // ======================================================
+
+    // 1. Compte à rebours (async · await · attendre)
+    // async function decolage(){
+    //   for(let i = 3; i > 0; i--){ 
+    //     await attendre(1000)
+    //     console.log(i)}
+    //     await attendre(1000)
+    //     console.log( "🚀 Décollage"); 
+    //   }
+    //   decolage()
 
 
-// 3. GET les tâches de l'utilisateur 1 (params)
+    // 2. GET une tâche
+    // async function rebours() {
+    //     const reponse=await axios.get(`${API}/todos/5`)
+    //     console.log(reponse.status)
+    //     console.log(reponse.data);
+    // }
+    // rebours()
+
+    // 3. GET les tâches de l'utilisateur 1 (params)
+    // async function recupere() {
+    //   const resp=await axios.get(`${API}/todos`,{params: { userId: 1 }})
+    //   const number=resp.data
+    //   console.log(number.length)
+    //   const terminer=number.filter((e)=>e.completed===true)
+    //   console.log(terminer)
+    //   const titre=number.map((e)=>e.title)
+    //   console.table(titre);
+    // }
+    // recupere()
 
 
-// 4. GET un utilisateur, puis ses tâches (2 await)
+    // // 4. GET un utilisateur, puis ses tâches (2 await)
+    // async function utilisateur() {
+    //   const response=await axios.get(`${API}/users/2`)
+    //   console.log(response.data);  
+    // }
+    // utilisateur()
+
+    // 5. POST
+    // async function cree() {
+    //   const newObject={
+    //     title: "Finir le TP",
+    //     completed: false,
+    //     userId: 1
+    //   }
+    //   const resp=await axios.post(`${API}/todos`,newObject)
+    //   console.log(resp.data);
+    // }
+    // cree()
+
+    // 6. PUT
+    // async function modifierUser() {
+    //   const reponse=await axios.get(`${API}/todos/1`)
+    //   console.log(reponse.data); 
+    //   const modifier=await{ ...reponse, completed: true }
+    //   const resp=await axios.put(`${API}/todos/1`,modifier)
+    //   console.log(resp.data);
+    // }
+    // modifierUser()
 
 
-// 5. POST
+
+    // 7. DELETE
+
+    // async function deletUser() {
+    //   const reponse=await axios.delete(`${API}/todos/1`)
+
+    //   console.log(reponse.status); 
+    //   console.log("la tche était supprimer");
+
+    // }
+    // deletUser()
+
+    // 8. Erreur 404 (try / catch)
+    // async function lireTache(){
+    //   try{
+    //     const reponse=await axios.get(`${API}/todos/3`)
+    //     console.log(reponse.data.title)
+
+    //   }catch(ereur){
+    //     console.log("Ereur",ereur);
+
+    //   }
+
+    // }
+    // lireTache()
+
+    // ======================================================
+    // PARTIE B · PAGE
+    // ======================================================
+
+    const liste = document.querySelector("#liste");
+    const message = document.querySelector("#message");
+    const form = document.querySelector("#form");
+    const champTitre = document.querySelector("#titre");
+
+    let taches = []; // notre copie locale des tâches
+    // 9. charger()
+    const nomUtilisateur = document.querySelector("#nomUtilisateur")
+    const nb = document.querySelector("#nb")
+    const finies = document.querySelector("#finies")
+    async function charger() {
+      try {
+        message.textContent = "⏳ Chargement…"
+        const response = await axios.get(`${API}/users/1`)
+        const tach = await axios.get(`${API}/todos`, { params: { userId: 1 } })
+        taches = tach.data
+        nomUtilisateur.textContent = response.data.name
+        afficher()
+
+        message.textContent = ""
+
+      } catch (ereur) {
+        console.log("Ereur", ereur);
+        message.textContent = " ❌ Impossible de charger les tâches"
+
+      } 
+    }
+    charger()
+
+    // 10. afficher()
+    async function afficher() {
+       liste.innerHTML = taches.map((tache) => {
+    return `
+      <li class="flex items-center gap-3 p-3">
+
+        <button class="cocher text-xl" data-id="${tache.id}">
+          ${tache.completed ? "✅" : "⬜"}
+        </button>
+
+        <p class="flex-1 ${tache.completed ? "line-through text-slate-400" : ""}">
+          ${tache.title}
+        </p>
+
+        <button class="supprimer text-slate-400 "
+          data-id="${tache.id}">
+          🗑️
+        </button>
+
+      </li>
+    `;
+  }).join("");
+      const fini = taches.filter((e) => e.completed === true)
+      finies.textContent = fini.length
+      nb.textContent = taches.length
+       const boutons = document.querySelectorAll(".cocher");
+       boutons.forEach((bouton) => {
+  bouton.addEventListener("click", async () => {
+
+  });
+});
+const id = Number(bouton.dataset.id);
+
+const tache = taches.find((e) => e.id === id);
+const modifier = {
+  ...tache,
+  completed: !tache.completed
+  
+};
+       
 
 
-// 6. PUT
+    }
+    afficher()
 
 
-// 7. DELETE
+
+    // 11. Ajouter (submit → POST)
+    form.addEventListener("submit",(event)=>{
+      event.preventDefault()
+      if(champTitre.value.trim()===""){
+        message.classList.remove("hidden")
+        message.textContent="Remplis le champ"
+        return
+      }
+
+    })
 
 
-// 8. Erreur 404 (try / catch)
+    // 12. Cocher (clic → PUT)
 
 
-// ======================================================
-// PARTIE B · PAGE
-// ======================================================
+    // 13. Supprimer (clic → DELETE)
 
-// 9. charger()
-
-
-// 10. afficher()
-
-
-// 11. Ajouter (submit → POST)
-
-
-// 12. Cocher (clic → PUT)
-
-
-// 13. Supprimer (clic → DELETE)
-
-</script>
+  </script>
 </body>
+
 </html>
